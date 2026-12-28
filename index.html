@@ -1,0 +1,415 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>رف الكوميكس</title>
+<meta name="claude:search" content="مكتبة كوميكس ومانغا شخصية بالعربي. ترفع صورك أو ملفات CBZ وPDF وتقرأها بالتمرير المتواصل أو بقلب الصفحات أو بصفحتين متجاورتين، من اليمين أو من اليسار. تحفظ مكان وقوفك. قارئ كوميك، ويبتون.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lalezar&display=swap">
+<style>
+/* رف كتب: شبكة أغلفة، وقارئ بملء الشاشة */
+:root{--paper:#eef1f6;--card:#fff;--ink:#141a33;--muted:#5a6285;--line:#c9cfe0;--yellow:#ffd21f;--blue:#2447d8;--red:#c22b3c;
+--display:'Lalezar','IBM Plex Sans Arabic',sans-serif;--body:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1328;--card:#1a2040;--ink:#eef0fa;--muted:#a6aed0;--line:#343c66;--blue:#8aa2ff;--red:#ff8592;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1328;--card:#1a2040;--ink:#eef0fa;--muted:#a6aed0;--line:#343c66;--blue:#8aa2ff;--red:#ff8592;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--body)}
+.wrap{max-width:1000px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font:400 44px/1.2 var(--display);margin:0;background:var(--yellow);color:#141a33;padding:0 18px;border:3px solid #141a33;box-shadow:5px 5px 0 var(--blue);transform:rotate(1.5deg)}
+h2{font:400 24px var(--display);margin:0}
+button,.btn{font:600 14px var(--body);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:3px;padding:7px 14px;cursor:pointer}
+button.primary{background:var(--yellow);color:#141a33;border-color:#141a33}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{font:14px var(--body);background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:3px;padding:8px 10px;min-width:0}
+.note{color:var(--muted);margin:0;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.panel{background:var(--card);border:2px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
+.drop{border:2px dashed var(--line);padding:18px;text-align:center}
+.drop.over{border-color:var(--blue);background:var(--paper)}
+progress{width:100%;accent-color:var(--blue)}
+.err{color:var(--red);font-weight:600;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.book{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cover{aspect-ratio:2/3;padding:0;overflow:hidden;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--line);background:var(--card);position:relative}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover i{position:absolute;inset:auto 0 0 auto;height:6px;background:var(--yellow)}
+.book b{overflow-wrap:anywhere}
+.book .bar{gap:6px}.book button.small{font-size:12px;padding:2px 8px;border-width:1px}
+.empty{text-align:center;padding:36px 16px;border:2px dashed var(--line);background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:12px 12px}
+/* القارئ دايم داكن */
+#reader{position:fixed;inset:0;z-index:20;background:#0b0d17;color:#eef0fa;display:flex;flex-direction:column;--card:#1a2040;--ink:#eef0fa;--paper:#0b0d17;color-scheme:dark;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#reader .bar{padding:8px 12px;justify-content:center;gap:6px}
+#reader button,#reader select{border-width:1px;border-color:#4a527c;padding:5px 10px}
+#reader button.primary{border-color:var(--yellow)}
+#rtitle{flex:1 1 120px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;direction:ltr}
+#stage.scroll{overflow-y:auto;touch-action:auto}
+#stage.scroll .strip{max-width:820px;margin:auto}
+#stage.scroll .strip img{display:block;width:100%;height:auto}
+.spread{position:absolute;inset:8px;perspective:2400px}
+.slot{position:absolute;top:0;bottom:0}
+.slot img{width:100%;height:100%;object-fit:contain;display:block}
+.slot.zoom{overflow:auto}.slot.zoom img{height:auto}
+.leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.45,.05,.35,1);z-index:2}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#0b0d17}
+.face.back{transform:rotateY(180deg)}
+#seek{flex:1;max-width:520px;min-width:100px;accent-color:var(--yellow);padding:0;border:0;background:none}
+#count{font-variant-numeric:tabular-nums;min-width:70px;text-align:center}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+
+<div dir="rtl" lang="ar">
+<div class="wrap">
+  <header><h1>رف الكوميكس</h1><div class="bar"><button id="demo">جرّب القارئ</button><button class="primary" id="addBtn">أضف كوميك</button></div></header>
+  <p class="note" id="status">جاري فتح المكتبة…</p>
+  <form class="panel" id="form" hidden>
+    <h2 id="formTitle">كوميك جديد</h2>
+    <label class="drop" id="drop">اسحب الملفات هنا أو اخترها<br><span class="note">صور (كل صورة صفحة، وترتيبها حسب اسم الملف) أو ملف CBZ / ZIP أو PDF</span><br>
+      <input type="file" id="files" multiple accept="image/*,.cbz,.zip,.pdf"></label>
+    <p class="note" id="chosen"></p>
+    <div class="bar" id="meta">
+      <input id="name" placeholder="اسم الكوميك" aria-label="اسم الكوميك" style="flex:1 1 200px">
+      <select id="dir" aria-label="اتجاه القراءة"><option value="rtl">من اليمين (عربي، مانغا)</option><option value="ltr">من اليسار (إنجليزي)</option></select>
+    </div>
+    <progress id="prog" value="0" max="1" hidden></progress>
+    <p class="note" id="step"></p><p class="err" id="err" hidden></p>
+    <div class="bar"><button class="primary" id="save">ارفع واحفظ</button><button type="button" id="cancel">إلغاء</button></div>
+  </form>
+  <input type="search" id="q" placeholder="ابحث في الرف" aria-label="ابحث في الرف" hidden>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><h2>الرف فاضي</h2><p>اضغط «أضف كوميك» وارفع أول واحد، أو «جرّب القارئ» تشوف طرق القراءة.</p></div>
+  <p class="note" id="usage"></p>
+</div>
+
+<div id="reader" hidden role="dialog" aria-label="القارئ">
+  <div class="bar"><button id="close">رجوع</button><b id="rtitle"></b>
+    <button data-mode="scroll">تمرير</button><button data-mode="flip">قلب الصفحات</button><button data-mode="double">صفحتين</button>
+    <button id="rdir"></button><button id="zoom">تكبير</button><button id="full">ملء الشاشة</button></div>
+  <div id="stage" tabindex="0"></div>
+  <div class="bar" dir="rtl"><button id="prev">السابق</button><input type="range" id="seek" min="1" aria-label="رقم الصفحة"><span id="count" dir="ltr"></span><button class="primary" id="next">التالي</button></div>
+</div>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+let db=null,assets=null,uid=null,comics=[],local=[],appendTo=null,busy=false,loaded=false;
+const all=()=>[...local,...comics];
+const src=p=>p.url||'/_blob/'+p.id;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let progress=store.get('progress')||{};
+
+/* ---------- المكتبة ---------- */
+function renderGrid(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=all().filter(c=>String(c.title).toLowerCase().includes(q));
+  $('grid').replaceChildren(...list.map(c=>{
+    const n=c.pages.length,at=Math.min(progress[c.id]||0,n-1);
+    const cover=el('button',{className:'cover',type:'button',onclick:()=>openReader(c)},el('img',{src:src(c.pages[0]),alt:c.title,loading:'lazy'}),el('i'));
+    cover.lastChild.style.width=(at?(at+1)/n*100:0)+'%';
+    const tools=el('div',{className:'bar'});
+    if(!c.temp||!db){
+      const add=el('button',{className:'small',textContent:'أضف صفحات',onclick:()=>openForm(c)});
+      const ren=el('button',{className:'small',textContent:'تسمية',onclick:()=>rename(c,tools)});
+      const del=el('button',{className:'small',textContent:'حذف',onclick:()=>{
+        if(del.dataset.sure){remove(c);return}
+        del.dataset.sure=1;del.textContent='تأكيد الحذف؟';setTimeout(()=>{delete del.dataset.sure;del.textContent='حذف'},4000)}});
+      tools.append(add,ren,del);
+    }
+    return el('div',{className:'book'},cover,el('b',{textContent:c.title}),el('span',{className:'note',textContent:`${n} صفحة${at?' · وقفت عند '+(at+1):''}`}),tools);
+  }));
+  $('empty').hidden=!loaded||all().length>0;
+  $('q').hidden=all().length<6;
+}
+function rename(c,tools){
+  const i=el('input',{value:c.title,ariaLabel:'الاسم الجديد'});
+  const ok=el('button',{className:'small',textContent:'حفظ',onclick:async()=>{
+    const t=i.value.trim();if(!t)return renderGrid();
+    try{if(c.temp)c.title=t;else await db.doc('comics/'+c.id).update({title:t})}catch(e){say(explain(e))}
+    renderGrid()}});
+  tools.replaceChildren(i,ok);i.focus();
+}
+async function remove(c){
+  try{
+    if(c.temp){local=local.filter(x=>x!==c)}
+    else{await db.doc('comics/'+c.id).delete();for(const p of c.pages){try{await assets.delete(p.id)}catch{}}usage()}
+  }catch(e){say(explain(e))}
+  renderGrid();
+}
+const say=t=>{$('status').textContent=t};
+function explain(e){
+  const m={quota_or_state:'مساحة التخزين امتلت. احذف كوميك قديم وجرّب مرة ثانية.',too_large:'فيه ملف أكبر من الحد (32 ميجا للصفحة).',rate_limited:'الرفع سريع أكثر من اللازم. انتظر دقيقة وأعد المحاولة.',unsupported_type:'نوع الملف غير مدعوم.',not_granted:'ما عندك صلاحية للحفظ هنا.'};
+  return m[e&&e.code]||'ما تمت العملية: '+((e&&e.message)||'خطأ غير معروف');
+}
+async function usage(){
+  if(!assets)return;
+  try{const {usage:u}=await assets.list();$('usage').textContent=`المساحة المستخدمة: ${(u.bytes/1048576).toFixed(0)} من ${(u.maxBytes/1048576).toFixed(0)} ميجا · ${u.files} من ${u.maxFiles} ملف`}catch{}
+}
+
+/* ---------- الرفع ---------- */
+function openForm(c){
+  if(busy)return;
+  appendTo=c&&c.pages?c:null;
+  $('form').reset();$('form').hidden=false;$('err').hidden=true;$('chosen').textContent=$('step').textContent='';
+  $('formTitle').textContent=appendTo?'أضف صفحات إلى: '+appendTo.title:'كوميك جديد';
+  $('meta').hidden=!!appendTo;picked=[];$('form').scrollIntoView({behavior:'smooth'});
+}
+let picked=[];
+const natural=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'});
+function choose(list){
+  picked=[...list].sort(natural);
+  $('chosen').textContent=picked.length?`اخترت ${picked.length} ملف، أولها: ${picked[0].name}`:'';
+  if(picked.length&&!$('name').value)$('name').value=picked[0].name.replace(/\.[^.]+$/,'');
+}
+const script=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const s=el('script',{src:u,onload:ok,onerror:()=>{s.remove();no(new Error('تعذر تحميل أداة قراءة الملف'))}});document.head.append(s)});
+const toBlob=(cv,type,q)=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('تعذر تجهيز الصورة')),type,q));
+const TYPES={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp'};
+
+/* يطلع الصفحات وحدة وحدة */
+async function* pagesOf(files){
+  for(const f of files){
+    const ext=f.name.split('.').pop().toLowerCase();
+    if(ext==='cbz'||ext==='zip'){
+      await script('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+      const zip=await JSZip.loadAsync(f);
+      const entries=Object.values(zip.files).filter(e=>!e.dir&&!e.name.startsWith('__MACOSX')&&TYPES[e.name.split('.').pop().toLowerCase()]).sort(natural);
+      for(let i=0;i<entries.length;i++){const e=entries[i];yield {blob:new Blob([await e.async('arraybuffer')],{type:TYPES[e.name.split('.').pop().toLowerCase()]}),done:(i+1)/entries.length}}
+    }else if(ext==='pdf'){
+      const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+      await script(base+'pdf.worker.min.js');await script(base+'pdf.min.js');
+      pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';
+      const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
+      for(let i=1;i<=doc.numPages;i++){
+        const page=await doc.getPage(i),v1=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(1600/v1.width,8000/v1.height)});
+        const cv=el('canvas',{width:Math.round(vp.width),height:Math.round(vp.height)});
+        await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+        yield {blob:await toBlob(cv,'image/jpeg',.86),done:i/doc.numPages};
+      }
+    }else if(TYPES[ext]||/^image\/(jpeg|png|gif|webp)$/.test(f.type)){
+      yield {blob:new Blob([f],{type:f.type||TYPES[ext]}),done:1};
+    }else throw new Error('الملف «'+f.name+'» غير مدعوم. استخدم صور أو CBZ أو ZIP أو PDF.');
+  }
+}
+/* يصغّر الصور الكبيرة عشان توفر مساحة */
+async function prepare(blob){
+  const bmp=await createImageBitmap(blob);
+  let w=bmp.width,h=bmp.height,out=blob;
+  const k=Math.min(1,1800/w);
+  if(blob.type!=='image/gif'&&(k<1||blob.size>1.5e6)&&h*k<=16000){
+    const cv=el('canvas',{width:Math.round(w*k),height:Math.round(h*k)});
+    const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(bmp,0,0,cv.width,cv.height);
+    const small=await toBlob(cv,'image/jpeg',.86);
+    if(small.size<blob.size){out=small;w=cv.width;h=cv.height}
+  }
+  bmp.close();return {blob:out,w,h};
+}
+$('form').onsubmit=async ev=>{
+  ev.preventDefault();if(busy)return;
+  const err=$('err');err.hidden=true;
+  if(!picked.length){err.textContent='اختر ملفات أول.';err.hidden=false;return}
+  const target=appendTo,temp=target?!!target.temp:!(db&&assets),pages=[];
+  busy=true;$('save').disabled=$('cancel').disabled=true;$('prog').hidden=false;
+  try{
+    let fileNo=0,last=0;
+    for await(const item of pagesOf(picked)){
+      const {blob,w,h}=await prepare(item.blob);
+      if(temp)pages.push({url:URL.createObjectURL(blob),w,h});
+      else{const r=await assets.upload(blob);pages.push({id:r.id,w,h})}
+      $('step').textContent=`تم رفع ${pages.length} صفحة…`;
+      $('prog').value=(fileNo+item.done)/picked.length;if(item.done>=1)fileNo++;
+      if((target?target.pages.length:0)+pages.length>2000)throw new Error('الحد 2000 صفحة للكوميك. قسّمه لأجزاء.');
+    }
+    if(!pages.length)throw new Error('ما لقيت صور داخل الملفات.');
+    const title=$('name').value.trim()||'بدون اسم';
+    if(target){
+      const merged=[...target.pages,...pages];
+      if(temp)target.pages=merged;else await db.doc('comics/'+target.id).update({pages:merged});
+    }else{
+      const data={title,dir:$('dir').value,pages,added:Date.now()};
+      if(temp)local.unshift({...data,id:'tmp'+Date.now(),temp:true});else await db.collection('comics').add(data);
+    }
+    $('form').hidden=true;renderGrid();
+  }catch(e){
+    if(!temp)for(const p of pages){try{await assets.delete(p.id)}catch{}}
+    err.textContent=explain(e);err.hidden=false;
+  }
+  busy=false;$('save').disabled=$('cancel').disabled=false;$('prog').hidden=true;$('step').textContent='';usage();
+};
+$('files').onchange=e=>choose(e.target.files);
+const drop=$('drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');choose(e.dataTransfer.files)};
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+$('addBtn').onclick=()=>openForm();
+$('cancel').onclick=()=>{$('form').hidden=true};
+$('q').oninput=renderGrid;
+
+/* ---------- كوميك تجريبي ---------- */
+let demoComic=null;
+function makeDemo(){
+  const colors=['#ffd21f','#7fd4e8','#ff9aa8','#b8e07a','#c9b6ff','#ffb36b'];
+  const pages=colors.map((c,i)=>{
+    const cv=el('canvas',{width:800,height:1200}),g=cv.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,800,1200);g.direction='rtl';g.textAlign='center';
+    [[30,30,740,520],[30,575,355,595],[415,575,355,595]].forEach(([x,y,w,h],k)=>{
+      g.fillStyle=colors[(i+k)%6];g.fillRect(x,y,w,h);g.lineWidth=9;g.strokeStyle='#141a33';g.strokeRect(x,y,w,h)});
+    g.fillStyle='#fff';g.beginPath();g.ellipse(400,190,260,100,0,0,7);g.fill();g.stroke();
+    g.fillStyle='#141a33';g.font='70px Lalezar, Tahoma';g.fillText('صفحة '+(i+1),400,215);
+    g.font='400px Lalezar, Tahoma';g.fillText(String(i+1),400,530);
+    return {url:cv.toDataURL('image/jpeg',.8),w:800,h:1200};
+  });
+  return {id:'demo',title:'كوميك تجريبي',dir:'rtl',pages,temp:true};
+}
+$('demo').onclick=()=>openReader(demoComic||=makeDemo());
+
+/* ---------- القارئ ---------- */
+let cur=null,page=0,dir='rtl',zoom=false,turning=false,saveT=null,observerLock=0;
+let mode=store.get('mode')||'flip';
+const stage=$('stage');
+/* في وضع الصفحتين: الغلاف لحاله، بعده [1,2] [3,4] */
+const spreadOf=p=>Math.ceil(p/2);
+const sides=k=>k===0?[null,0]:[2*k-1,2*k<cur.pages.length?2*k:null];
+const img=i=>i==null||!cur.pages[i]?'':el('img',{src:src(cur.pages[i]),alt:'صفحة '+(i+1),draggable:false});
+
+function openReader(c){
+  cur=c;dir=c.dir||'rtl';page=Math.min(progress[c.id]||0,c.pages.length-1);zoom=false;
+  $('rtitle').textContent=c.title;$('seek').max=c.pages.length;
+  $('reader').hidden=false;document.documentElement.style.overflow='hidden';
+  draw();stage.focus();
+}
+function closeReader(){
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  flush();$('reader').hidden=true;stage.replaceChildren();document.documentElement.style.overflow='';cur=null;renderGrid();
+}
+function info(){
+  $('seek').value=page+1;$('seek').dir=dir;
+  $('count').textContent=`${page+1} / ${cur.pages.length}`;
+  progress[cur.id]=page;store.set('progress',progress);
+  if(db&&uid&&!cur.temp){clearTimeout(saveT);saveT=setTimeout(flush,2000);flush.pending={id:cur.id,page}}
+}
+function flush(){
+  clearTimeout(saveT);const p=flush.pending;flush.pending=null;
+  if(p&&db&&uid)db.doc(`data/users/${uid}/${p.id}`).set({page:p.page}).catch(()=>{});
+}
+function slot(side,i,width){ // side: 'left' | 'right' | 'full'
+  const s=el('div',{className:'slot'},img(i));
+  s.style.width=width;s.style[side==='right'?'right':'left']='0';
+  if(width==='50%'){const m=s.querySelector('img');if(m)m.style.objectPosition=side==='left'?'right':'left'}
+  return s;
+}
+/* a = الجهة اللي تنقرأ أول */
+const firstSide=()=>dir==='rtl'?'right':'left';
+const secondSide=()=>dir==='rtl'?'left':'right';
+function draw(){
+  if(!cur)return;
+  turning=false;
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  $('rdir').textContent=dir==='rtl'?'الاتجاه: من اليمين':'الاتجاه: من اليسار';
+  $('rdir').hidden=mode==='scroll';$('zoom').hidden=mode!=='flip';
+  $('zoom').setAttribute('aria-pressed',zoom);
+  stage.className=mode==='scroll'?'scroll':'';
+  if(mode==='scroll'){
+    const strip=el('div',{className:'strip'},...cur.pages.map((p,i)=>el('img',{src:src(p),width:p.w,height:p.h,loading:'lazy',alt:'صفحة '+(i+1)})));
+    observerLock=Date.now()+300;stage.replaceChildren(strip);
+    stage.scrollTop=strip.children[page].offsetTop;
+  }else{
+    const box=el('div',{className:'spread'});
+    if(mode==='flip'){const s=slot('full',page,'100%');if(zoom)s.classList.add('zoom');box.append(s)}
+    else{const [a,b]=sides(spreadOf(page));box.append(slot(firstSide(),a,'50%'),slot(secondSide(),b,'50%'))}
+    stage.replaceChildren(box);
+    for(const i of [page+1,page+2,page-1])if(cur.pages[i])new Image().src=src(cur.pages[i]);
+  }
+  info();
+}
+function go(step){
+  if(!cur||turning)return;
+  const n=cur.pages.length;
+  if(mode==='scroll'){
+    const t=Math.max(0,Math.min(n-1,page+step));
+    stage.firstChild.children[t].scrollIntoView({block:'start',behavior:'smooth'});return;
+  }
+  const k=spreadOf(page),nk=k+step;
+  const target=mode==='flip'?page+step:(sides(nk>=0?nk:0).find(x=>x!=null));
+  if(mode==='flip'?(target<0||target>=n):(nk<0||nk>spreadOf(n-1)))return;
+  turn(step,target);
+}
+/* حركة قلب الورقة: نرسم دايم حركة "للأمام"، والرجوع نفسها بالعكس */
+function turn(step,target){
+  const fwd=step>0,rtl=dir==='rtl',box=el('div',{className:'spread'}),leaf=el('div',{className:'leaf'});
+  const face=(i,cls,side)=>{const f=el('div',{className:'face '+cls},img(i));if(side){const m=f.querySelector('img');if(m)m.style.objectPosition=side==='left'?'right':'left'}return f};
+  let end;
+  if(mode==='flip'){
+    const from=fwd?page:target,to=fwd?target:page;
+    box.append(slot('full',to,'100%'));
+    leaf.style.width='100%';leaf.style.left='0';leaf.style.transformOrigin=rtl?'right center':'left center';
+    leaf.append(face(from,'front'));
+    end=`rotateY(${rtl?100:-100}deg)`;
+  }else{
+    const k=spreadOf(page),lo=sides(fwd?k:k-1),hi=sides(fwd?k+1:k);
+    box.append(slot(firstSide(),lo[0],'50%'),slot(secondSide(),hi[1],'50%'));
+    leaf.style.width='50%';leaf.style[secondSide()]='0';leaf.style.transformOrigin=(rtl?'right':'left')+' center';
+    leaf.append(face(lo[1],'front',secondSide()),face(hi[0],'back',firstSide()));
+    end=`rotateY(${rtl?180:-180}deg)`;
+  }
+  box.append(leaf);turning=true;page=target;info();
+  leaf.style.transform=fwd?'rotateY(0deg)':end;
+  stage.replaceChildren(box);leaf.getBoundingClientRect();
+  leaf.style.transform=fwd?end:'rotateY(0deg)';
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const comic=cur;setTimeout(()=>{if(cur===comic&&turning)draw()},still?0:580);
+}
+stage.addEventListener('scroll',()=>{
+  if(mode!=='scroll'||!cur||Date.now()<observerLock)return;
+  const imgs=stage.firstChild.children,mid=stage.scrollTop+stage.clientHeight/3;
+  let i=0;while(i<imgs.length-1&&imgs[i+1].offsetTop<=mid)i++;
+  if(stage.scrollTop+stage.clientHeight>=stage.scrollHeight-4)i=imgs.length-1;
+  if(i!==page){page=i;info()}
+});
+let start=null;
+stage.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY}});
+stage.addEventListener('pointerup',e=>{
+  if(!start||mode==='scroll'||zoom){start=null;return}
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+  const sign=dir==='rtl'?1:-1;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(Math.sign(dx)*sign);
+  else if(Math.abs(dx)<8&&Math.abs(dy)<8){
+    const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+    if(x<.35)go(sign);else if(x>.65)go(-sign);
+  }
+});
+addEventListener('keydown',e=>{
+  if(!cur)return;
+  if(e.key==='Escape')closeReader();
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target!==$('seek')){e.preventDefault();go((e.key==='ArrowLeft'?1:-1)*(dir==='rtl'?1:-1))}
+});
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;store.set('mode',mode);zoom=false;draw()};
+$('rdir').onclick=()=>{dir=dir==='rtl'?'ltr':'rtl';draw()};
+$('zoom').onclick=()=>{zoom=!zoom;draw()};
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('seek').oninput=e=>{page=+e.target.value-1;draw()};
+$('close').onclick=closeReader;
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=()=>(document.fullscreenElement?document.exitFullscreen():$('reader').requestFullscreen()).catch(()=>{});
+
+/* ---------- التخزين ---------- */
+(async()=>{
+  const use=async n=>{try{return window.claude&&await window.claude.use(n)}catch{return null}};
+  let user;[db,assets,user]=await Promise.all([use('db'),use('assets'),use('user')]);
+  const temporary='تنبيه: الحفظ غير متاح هنا، فالكوميكس اللي تضيفها تختفي لما تقفل الصفحة.';
+  if(!db){loaded=true;say(temporary);return renderGrid()}
+  uid=user?await user.id().catch(()=>null):null;
+  if(uid)try{const s=await db.collection('data/users/'+uid).get();for(const d of s.docs)progress[d.id]=d.data().page}catch{}
+  if(!assets)$('addBtn').hidden=!!user&&!(await user.canEdit().catch(()=>true));
+  db.collection('comics').onSnapshot(s=>{
+    comics=s.docs.map(d=>({...d.data(),id:d.id,temp:false})).filter(c=>Array.isArray(c.pages)&&c.pages.length).sort((a,b)=>b.added-a.added);
+    loaded=true;say(assets?'مكتبتك محفوظة. اضغط على أي غلاف عشان تقرأ.':temporary);renderGrid();
+  },e=>{loaded=true;say(explain(e));renderGrid()});
+  usage();
+})();
+renderGrid();
+})();
+</script>
+
+</body></html>
